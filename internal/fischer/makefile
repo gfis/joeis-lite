@@ -303,7 +303,8 @@ pack3: # check for existence
 	wc -l    $@.tmp
 #----
 spot:
-	cd ../.. ; ant spot 
+	cd ../.. ; ant spot 2| grep -v "]   "
+	perl -ne 'if (m{At (\w+)\.java}) { print "at $$1\n";}' spotbugs.txt | sort | uniq -c 
 	grep -P "A\d{6}\.java" spotbugs.txt || :
 #----
 DIR=joeis-lite
@@ -682,18 +683,18 @@ runbt: # Run BatchTest for this group
 	# end of test
 #========
 test: test0 test2
-test1:
-	# ---- $@ CC=$(CC)
-	rm -f batch.log
-	echo $(A) >  ghead.tmp
-	echo $(A) >> ghead.tmp
-	make test2
 test0:
 	# ---- $@ CC=$(CC)
 	rm -f batch.log
 	head -n$(MANY) $(CC).gen \
 	| grep -E "^A" \
 	| perl -ne 'print if ! m{\AA\d+\tpseudo\s}; ' > ghead.tmp
+test1:
+	# ---- $@ CC=$(CC)
+	rm -f batch.log
+	echo $(A) >  ghead.tmp
+	echo $(A) >> ghead.tmp
+	make test2
 test2:
 	# ---- $@ TO=$(TO)
 	make stripgr LIST=ghead.tmp
@@ -784,6 +785,60 @@ bfile:
 reverse:
 	# ---- $@ CC=$(CC)
 	perl -e 'print "\n\"[" . join(",",0,reverse($(SIG)),-1) . "]\"\n";'
+#-------
+bfupdate: bfup_link bfup_strip # check b-file consistency, and update b-files if necessary
+bfup_link:  # check consistency of linked b-files
+bfup_link_sel: # select linked b-files and their sha256sum
+	$(DBAT) -x "SELECT b.aseqno, o.filesize, o.sha256sum FROM bflink b, bfoeis o, seq4 s \
+	  WHERE b.aseqno = o.aseqno \
+	    AND o.aseqno = s.aseqno \
+	  ORDER BY 1" \
+	>        $@.tmp
+	tail -n2 $@.tmp
+	wc -l    $@.tmp
+bfup_strip: # check consistency of synthesized b-files
+bfup_strip_sel: # select synthesized b-files for generated seq4, and their content
+	$(DBAT) -x "SELECT s.aseqno, s.offset1, a.termno, a.data FROM seq4 s, asdata a \
+	  WHERE s.aseqno = a.aseqno \
+	    AND s.aseqno NOT IN (SELECT aseqno FROM bflink) \
+	  ORDER BY 1" \
+	>        $@.tmp
+	tail -n2 $@.tmp
+	wc -l    $@.tmp
+#----
+bfcomp: cmp_strip_bfile
+cmp_strip_bfile:
+	$(DBAT) -x "SELECT a.aseqno, i.offset1, a.termno, a.data FROM asdata a, asinfo i, seq4 s \
+	  WHERE a.aseqno = i.aseqno \
+	    AND i.aseqno = s.aseqno \
+	    AND a.aseqno NOT IN (SELECT aseqno FROM bflink) \
+	  ORDER BY 1" \
+	>        $@.tmp
+	tail -n2 $@.tmp
+	wc -l    $@.tmp
+	# perl $(COMMON)/cmp_strip_bfile.pl -o temp $@.tmp
+	perl $(COMMON)/cmp_strip_bfile.pl           $@.tmp
+cmp_oeis_bfile:
+	$(DBAT) -x "SELECT b.aseqno, i.offset1, b.filesize, b.sha256 FROM bfoeis b, asinfo i, seq4 s \
+	  WHERE b.aseqno = i.aseqno \
+	    AND i.aseqno = s.aseqno \
+	    AND b.aseqno     IN (SELECT aseqno FROM bflink) \
+	  ORDER BY 1" \
+	>        $@.tmp
+	tail -n2 $@.tmp
+	wc -l    $@.tmp
+	perl $(COMMON)/cmp_oeis_bfile.pl -o temp $@.tmp
+	# perl $(COMMON)/cmp_strip_bfile.pl           $@.tmp
+#----
+bfch_termno: # check consistency of asdata.termno and bfinfo.{bfimax-bfimin+1} when not in bflink	
+	$(DBAT) "SELECT a.aseqno, a.termno, b.bfimin, b.bfimax FROM asdata a, bfinfo b \
+	  WHERE a.aseqno = b.aseqno \
+	    AND a.aseqno NOT IN (SELECT aseqno FROM bflink) \
+	    AND a.termno <> b.bfimax - b.bfimin + 1 \
+	  ORDER BY 1" \
+	>        $@.tmp
+	tail -n2 $@.tmp
+	wc -l    $@.tmp
 #-------
 overwrite: # SRC= TAR= inserts or replaces all records in TAR by the ones in SRC, key is aseqno
 	# ---- $@ SRC="(SRC) TAR=$(TAR)

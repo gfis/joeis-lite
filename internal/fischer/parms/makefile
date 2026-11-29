@@ -256,6 +256,25 @@ complement3:
 	>        complement.txt
 	wc -l    complement*
 #----
+gfsequence: gfsequence1 gfsequence2 gfsequence3 # gfsequenceSequence
+gfsequence1: # get all calls
+	grep -Pi "\tE?GfSequence" $(COMMON)/joeis_list.txt | cut -f1 \
+	>        $@.grep.tmp
+	perl extract_super.pl -d $(D) -cc gfsequence $@.grep.tmp \
+	>        $@.tmp
+	head -n4 $@.tmp
+gfsequence2: # separate nominator/denominator
+	perl gfsequence.pl gfsequence1.tmp \
+	2>       $@.rest.tmp \
+	>        $@.tmp
+	head -n4 $@.tmp
+gfsequence3: 
+	grep -vP "A057716" gfsequence2.tmp \
+	| perl -pe 's/\tgfsequence/\tgfSequence/;'\
+	' s{(\d+)\tnew ([^\t]+)}{"B \/ C\tnew " . ($$1 == 0 ? "A001477" : "A000027") . "\(\)\, new $$2"}e;' \
+	>        gfsequence.txt
+	wc -l    gfsequence*
+#----
 intersect: intersect1 intersect2 intersect3 # IntersectionSequence
 intersect1: # get all calls
 	grep -P "\tIntersectionSequence" $(COMMON)/joeis_list.txt | cut -f1 \
