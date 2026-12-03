@@ -806,9 +806,10 @@ bfup_strip_sel: # select synthesized b-files for generated seq4, and their conte
 	tail -n2 $@.tmp
 	wc -l    $@.tmp
 #----
-bfcomp: cmp_strip_bfile
+TABLE=seq4
+bfcomp: cmp_strip_bfile cmp_oeis_bfile
 cmp_strip_bfile:
-	$(DBAT) -x "SELECT a.aseqno, i.offset1, a.termno, a.data FROM asdata a, asinfo i, seq4 s \
+	$(DBAT) -x "SELECT a.aseqno, i.offset1, a.termno, a.data     FROM asdata a, asinfo i, $(TABLE) s \
 	  WHERE a.aseqno = i.aseqno \
 	    AND i.aseqno = s.aseqno \
 	    AND a.aseqno NOT IN (SELECT aseqno FROM bflink) \
@@ -819,7 +820,7 @@ cmp_strip_bfile:
 	# perl $(COMMON)/cmp_strip_bfile.pl -o temp $@.tmp
 	perl $(COMMON)/cmp_strip_bfile.pl           $@.tmp
 cmp_oeis_bfile:
-	$(DBAT) -x "SELECT b.aseqno, i.offset1, b.filesize, b.sha256 FROM bfoeis b, asinfo i, seq4 s \
+	$(DBAT) -x "SELECT b.aseqno, i.offset1, b.filesize, b.sha256 FROM bfoeis b, asinfo i, $(TABLE) s \
 	  WHERE b.aseqno = i.aseqno \
 	    AND i.aseqno = s.aseqno \
 	    AND b.aseqno     IN (SELECT aseqno FROM bflink) \
@@ -827,8 +828,10 @@ cmp_oeis_bfile:
 	>        $@.tmp
 	tail -n2 $@.tmp
 	wc -l    $@.tmp
-	perl $(COMMON)/cmp_oeis_bfile.pl -o temp $@.tmp
-	# perl $(COMMON)/cmp_strip_bfile.pl           $@.tmp
+	perl $(COMMON)/cmp_oeis_bfile.pl -o temp $@.tmp 2>&1 | tee $@.rest.tmp
+bfcomp_ro:
+	cut -b3-9 cmp_oeis_bfile.rest.tmp | grep -P "^A" > $(CONTRIB)/refresh.list.man
+	ro
 #----
 bfch_termno: # check consistency of asdata.termno and bfinfo.{bfimax-bfimin+1} when not in bflink	
 	$(DBAT) "SELECT a.aseqno, a.termno, b.bfimin, b.bfimax FROM asdata a, bfinfo b \

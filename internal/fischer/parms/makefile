@@ -263,15 +263,15 @@ gfsequence1: # get all calls
 	perl extract_super.pl -d $(D) -cc gfsequence $@.grep.tmp \
 	>        $@.tmp
 	head -n4 $@.tmp
-gfsequence2: # separate nominator/denominator
-	perl gfsequence.pl gfsequence1.tmp \
+gfsequence2: # void
+	# perl gfsequence.pl gfsequence1.tmp 
+	cat gfsequence1.tmp \
 	2>       $@.rest.tmp \
 	>        $@.tmp
 	head -n4 $@.tmp
 gfsequence3: 
 	grep -vP "A057716" gfsequence2.tmp \
-	| perl -pe 's/\tgfsequence/\tgfSequence/;'\
-	' s{(\d+)\tnew ([^\t]+)}{"B \/ C\tnew " . ($$1 == 0 ? "A001477" : "A000027") . "\(\)\, new $$2"}e;' \
+	| perl -pe 's/\tgfsequence\t0\t/\tgfSequence\t/; s/ *\}\}//;' \
 	>        gfsequence.txt
 	wc -l    gfsequence*
 #----
@@ -520,6 +520,31 @@ periodic2:
 	2>       $@.rest.tmp \
 	| tr -d "\r" \
 	>        $@.tmp
+#----
+polyfs: polyfs1 polyfs2 polyfs3 # polyfsSequence
+polyfs1: # get all calls
+	grep -Pi "\tPolynomialFieldSequence" $(COMMON)/joeis_list.txt | cut -f1 \
+	>        $@.grep.tmp
+	perl extract_super.pl -d $(D) -cc polyfs $@.grep.tmp \
+	>        $@.tmp
+	head -n4 $@.tmp
+# A002027	polyfs	0	0, "[1]", "x,B,log,1,+", 0, 1, 1, 1, egf(new A047863())	 }}		2025-06-10.ack/polyxa
+polyfs2: # void
+	# perl polyfs.pl polyfs1.tmp 
+	cat polyfs1.tmp \
+	| perl -pe 's{[\[\]]}{}g; s{\t(\w+)\, *}{$$1\t}; s{\"([^\"]*)\"\, *}{$$1\t}; s{\"([^\"]*)\"\, *}{$$1\t}; ' \
+	2>       $@.rest.tmp \
+	>        $@.tmp
+	head -n4 $@.tmp
+polyfs3: 
+	grep -vP "A057716" polyfs2.tmp \
+	| perl -pe 's/\tpolyfs\t0\t/\tpolyfs\t/; s/ *\}\}//;' \
+	>        polyfs.txt
+	wc -l    polyfs* 
+polyfs_postfix: # sort/uniq postfix
+	cut -f5  polyfs.txt | sort | uniq -c | sort -rn \
+	| tee    $@.tmp
+	wc -l    $@.tmp
 #----
 primecongruence: primecongruence1 primecongruence2 # 
 	cp -v primecongruence2.tmp primecongruence.txt
