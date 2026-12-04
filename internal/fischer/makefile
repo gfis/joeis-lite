@@ -668,8 +668,8 @@ maditel:                    man dist test    log
 madital:                    man dist testall log
 tel:                                 test    log 
 partel:
-	grep -vf today.txt parms/$(CC).txt > $(CC).gen
-	make EX=xx AUTHOR="Teherba Rabochaya" purge select2 select3 gener man ditel
+	grep -vf today.txt parms/$(CC).txt > aman/$(CC).man
+	make EX=xx AUTHOR="Teherba Rabochaya" pegel
 #--
 batest: # parameter: CC
 	# ---- $@ CC=$(CC)

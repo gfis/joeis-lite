@@ -395,6 +395,14 @@ divisors2:
 	sort $@.tmp divisors3.man > divisors.txt
 	wc -l    divisors.txt
 #----
+egfsi_old:
+	cut -f1-3,5-10 egfsi.2021-12.man \
+	| perl -ne 'my @f = split(/\t/); if (length($$f[3]) == 0) { $$f[3] == $$f[4]; } '\
+	' splice(@f, 4, 16); $$f[1] = "egf"; if (length($$f[1]) > 0 && length($$f[3]) > 0) { print join("\t", @f) . "\n"; }' \
+	>        $@.txt
+	head -n4 $@.txt
+	wc -l    $@.txt
+#----
 euler: euler1 euler2 # EulerTransform
 	cp -v euler2.tmp euler.txt
 	wc -l    $@*
