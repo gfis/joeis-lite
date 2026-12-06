@@ -4024,7 +4024,7 @@ holref:
 	wc -l    holref.txt
 holrefscp:
 	scp holref.txt gfis@teherba.org:/var/www/html/teherba.org/OEIS-mat
-holref_populate:
+holref_load:
 	$(DBAT) -f sql/holref.create.sql
 	$(DBAT) -r holref < holref.txt
 	$(DBAT) -n holref
@@ -4058,6 +4058,16 @@ holref_deris:
 	  FROM joeis j, holref h, asname n \
 	  WHERE j.aseqno     = n.aseqno \
 	    AND j.superclass = h.aseqno \
+	  ORDER BY 1" \
+	>        $@.tmp
+	head -n4 $@.tmp
+	wc -l    $@.tmp
+#----
+holref_dist: # where dist <> 0
+	$(DBAT) -x "SELECT h.aseqno, h.matrix, h.init, h.dist, h.gftype, h.keyword \
+	  FROM holref h, asname n \
+	  WHERE h.aseqno     = n.aseqno \
+	    AND h.dist <> 0 \
 	  ORDER BY 1" \
 	>        $@.tmp
 	head -n4 $@.tmp
