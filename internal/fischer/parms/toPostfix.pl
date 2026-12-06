@@ -2,10 +2,11 @@
 
 # Create a postfix (RPN) string from an expression with parentheses.
 # @(#) $Id$
+# 2026-12-06: with unary "-"; *YB=80
 # 2026-12-04, Georg Fischer: copied from OEIS-mat/scripts/postfix.pl; *ET,*US
 #
 #:# Usage:
-#:#   perl parse_postfix.pl [-d debug] [-cc callcode] [-cs source_column] [-ct target_column] infile.seq4 > outfile.seq4
+#:#   perl toPostfix.pl [-d debug] [-cc callcode] [-cs source_column] [-ct target_column] infile.seq4 > outfile.seq4
 #:#   -d  mode       0=no debugging output, 1=some, 2= more
 #:#   -cs source column (default: 1 = $(PARM1)
 #:#   -ct target column (default: cs + 1)
@@ -23,7 +24,6 @@ if (0 && scalar(@ARGV) == 0) {
     print `grep -E "^#:#" $0 | cut -b3-`;
     exit;
 } 
-# my $callcode = "dummy";
 my $src_col = 1;
 my $tar_col = $src_col + 1;
 my $sep        = ",";  # separator for postfix strings
@@ -32,9 +32,6 @@ while (scalar(@ARGV) > 0 and ($ARGV[0] =~ m{\A[\-\+]})) {
     if (0) {
     } elsif ($opt  =~ m{d}) {
         $debug     = shift(@ARGV);
-#   } elsif ($opt  =~ m{cc}) { 
-#       $callcode  = shift(@ARGV);
-#:#   -cc target callcode
     } elsif ($opt  =~ m{cs}) { 
         $src_col   = shift(@ARGV);
         $tar_col   = $src_col + 1;
@@ -58,8 +55,8 @@ my %prios =
   );
 
 my ($aseqno, $callcode, @parms);
-# while (<>) {
-while (<DATA>) {
+while (<>) {
+# while (<DATA>) {
     s{\s+\Z}{}g; # chompr
     ($aseqno, $callcode, @parms) = split(/\t/);
     my $source = "(" . $parms[$src_col] . ")"; # enclose in "(...)" for unary "-" test

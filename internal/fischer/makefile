@@ -3955,12 +3955,12 @@ holref1: # select sequences which are holonomic
 	      , 'PaddingSequence' \
 	      , 'PeriodicSequence' \
 	      , 'PolynomialRootSequence' \
-	      , 'PrependSequence' \
 	      , 'RationalRecurrence' \
 	      )" \
 	>        $@.tmp
 #      , 'FiniteSequence' separate -> reflection
 #      , 'WeylGroupSequence' -> reflection of EulerTransforms
+#      , 'PrependSequence' \
 
 	head -n4 $@.tmp
 	cut -f2  $@.tmp | sort | uniq -c
@@ -4022,7 +4022,7 @@ holref:
 	>        holref.txt
 	head -n4 holref.txt
 	wc -l    holref.txt
-holrefscp:
+holref_scp:
 	scp holref.txt gfis@teherba.org:/var/www/html/teherba.org/OEIS-mat
 holref_load:
 	$(DBAT) -f sql/holref.create.sql
@@ -4072,7 +4072,9 @@ holref_dist: # where dist <> 0
 	>        $@.tmp
 	head -n4 $@.tmp
 	wc -l    $@.tmp
-
+holref_count: # count of the keywords
+	$(DBAT) -x "SELECT COUNT(keyword), keyword FROM holref GROUP BY keyword;"
+	$(DBAT) -x "SELECT COUNT(*)                FROM holref;"
 #---- $@.tmp
 holrefix: holrefix1 holrefix2 # which are in lrindx joined with their implementation in joeis
 holrefix1:

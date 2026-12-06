@@ -402,7 +402,7 @@ egfsi_old:
 	>        $@.tmp
 	head -n4 $@.tmp
 	wc -l    $@.tmp
-	perl parse_postfix.pl $@.tmp \
+	perl toPostfix.pl $@.tmp \
 	| gawk -e '{ print $$1 "\tpolyx\t0\t\"[1]\"\t\"" $$5 "\"\t0\t1\t" $$4 }' \
 	| perl -pe 's{\,(\d+)\,\^}{\,\^$$1}g; s{arc}{a}g;' \
 	>        $@.txt
