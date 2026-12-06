@@ -395,16 +395,26 @@ divisors2:
 	sort $@.tmp divisors3.man > divisors.txt
 	wc -l    divisors.txt
 #----
-egfsi_old:
+egfsi_old: egfsi_old1 egfsi_old2
+egfsi_old1: # align offset and expression
 	cut -f1-3,5-10 egfsi.2021-12.man \
-	| perl -ne 's{ }{}g; my @f = split(/\t/); if (length($$f[3]) == 0) { $$f[3] == $$f[4]; } '\
+	| perl -ne 's{ }{}g; s{arc}{a}g; my @f = split(/\t/); if (length($$f[3]) == 0) { $$f[3] == $$f[4]; } '\
 	' splice(@f, 4, 16); $$f[1] = "egf"; if (length($$f[1]) > 0 && length($$f[3]) > 0) { print join("\t", @f) . "\n"; }' \
 	>        $@.tmp
 	head -n4 $@.tmp
 	wc -l    $@.tmp
-	perl toPostfix.pl $@.tmp \
+	cp -v    $@.tmp egfsi_old.txt
+egfsi_old2: # convert to postfix and back, compare
+	fixpost    -ct 1 egfsi_old1.tmp | postfix  -ct 1 \
+	>        $@.tmp
+	head -n4 $@.tmp
+	wc -l    $@.tmp	
+	diff -y -w160 --suppress-common-lines egfsi_old1.tmp $@.tmp \
+	| tee    $@.log
+egfsi_old3:
+	fixpost  -ct 2 egfsi_old1.tmp \
 	| gawk -e '{ print $$1 "\tpolyx\t0\t\"[1]\"\t\"" $$5 "\"\t0\t1\t" $$4 }' \
-	| perl -pe 's{\,(\d+)\,\^}{\,\^$$1}g; s{arc}{a}g;' \
+	| perl -pe 's{\,(\d+)\,\^}{\,\^$$1}g; s{\^(\D)}{pow$$1}g; s{arc}{a}g;' \
 	>        $@.txt
 	head -n4 $@.txt
 	wc -l    $@.txt
