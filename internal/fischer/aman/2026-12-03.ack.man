@@ -1,0 +1,101 @@
+---- 2026-12-03 23:25:13
+A103318	lambdan	1	n -> CNT(0, n - 1, i -> ZV(i).mod(Z2(n - i)).isZero())	Number of solutions i in range [0,n-1] to i == 0 mod 2^(n-i).
+A103529	multia	1	"0,3"	(self, n) -> self.a(n - 1).xor(self.a(n - 1).+(n - 1))	a(0)=0, a(1)=3, for n>1, a(n)= a(n-1) XOR (a(n-1)+n)
+A103530	sintrif	1	(term, n) -> Z2(n).-(term)	""	new A103529()	a(n) = 2^n - A103529(n).
+A103584	filter	1	new A103543()	v -> v.mod(4) != 3
+A103585	filtraf	1	(self, n) -> new Q(self.s(0).-(n), 2).equals(QV(1)) ? ZV(n).modZ(4) : null	""	new A102370()
+A103842	trilambn	1	1	1	(n, k) -> Z2(n).-(n).toString(2).charAt(k - 1) == '0' ? ZV(0) : ZV(1)	Triangle read by rows: row n is binary expansion of 2^n-n, n >= 1.
+A103863	sintrif	0	(term, n) -> ZV(term.xor(ZV(n)).bitCount())	""	new A102370()	Hamming distance between n and A102370(n) (in binary).
+A109629	lambdan	0	n -> SU(0, n, k -> Z_1(n - k).*(BI(n, k)).*(Functions.GRAY_ENCODE.z(k)))	Sum_{k=0..n} (-1)^(n-k) * C(n,k) * g(k), where g is the Gray code function A003188.
+A109681	parmof2	0	A103205	3
+A127348	lambdan	1	n -> { final Z p0 = PM(n); final Z p1 = PM(n + 1); final Z p2 = PM(n + 2);final Z p3 = PM(n + 3); return p0.*(p1.+(p2).+(p3)).+(p1.*(p2.+(p3))).+(p2.*(p3)); }	a(n) = p(n)*p(n+1) + p(n)*p(n+2) + p(n)*p(n+3) + p(n+1)*p(n+2) + p(n+1)*p(n+3) + p(n+2)*p(n+3)
+A127681	multia	0	"1"	(self, n) -> SU(0, n - 1,  k -> self.a(n - 1 - k).*(self.a(Functions.QUOTIENT_CEILING.l(k, 2))))	a(0) = 1. a(n+1) = sum{k=0 to n} a(n-k)*a(ceiling(k/2)).
+A131073	multia	1	"2"	(self, n) -> self.a(n - 1).+(CNT(1, n - 1, k -> PP(self.a(k))))
+A134021	lambdin	0	n -> CV(2*n + 1).log()./(CV(3).log()).ceil()	"1"	a(n) = ceiling(log(2*n+1)/log(3)).
+A163987	lambdin	1	n -> (n&1) == 1 ? E151785(n/2).*(8) : E151785(n/2 - 1).*(200)	1,26	, n >= 2. - _Nathaniel Johnston_, Mar 24 2011
+A174418	multia	1	"2,3"	(self, n) -> (n&1) == 1 ? self.a(n - 1).+(self.a(n - 2)) : self.a(n - 1).*(self.a(n - 2))	a(2*n+1) = a(2*n) + a(2*n-1), a(2*n) = a(2*n-1) * a(2*n-2)
+A175410	multraf	1	(self, n) -> { final Z bm = self.s(0); return bm.-(1).*(bm); }	""	new A046174().skip(1)	a(n) = (b(m)-1)*b(m) = Sum_{n=b(m)+1,...,c(m)}n, b=A046174, c=A046175, m=n+1.
+A176528	multia	1	"1"	(self, n) -> (n&1) == 0 ? self.a(n/2).*(n/2) : self.a(n/2).*(n/2).+(self.a(n/2 + 1))	a(2*n) = n*a(n); a(2*n+1) = n*a(n) + a(n+1), with a(1) = 1
+A183209	multia	1	"1"	(self, n) -> (n&1) == 0 ? self.a(n/2).*(3).-(1) : self.a((n - 1)/2 + 1).*(3)./(2)	a(1) = 1, a(2*n) = (3*a(n))-1, a(2*n+1) = floor((3*a(n+1))/2)
+A183891	gfsequence	1	x * (1 + 204*x + 73449*x^2 - 416196*x^3 - 8328358*x^4 + 117874270*x^5 - 644748896*x^6 + 1600853306*x^7 + 410000095*x^8 - 16155342678*x^9 + 54581673451*x^10 - 87821335438*x^11 + 26434212094*x^12 + 217004748196*x^13 - 591702709276*x^14 + 879510404064*x^15 - 882058610256*x^16 + 624361211328*x^17 - 310133378880*x^18 + 103458124800*x^19 - 20888098560*x^20 + 1933424640*x^21) / ((1 - x)^7 * (1 - 2*x)^6 * (1 - 3*x)^3 * (1 - 9*x))
+A196564	lambdan	0	n -> ZV(DIGIT(n, 0L, (x, d, e) -> x + ((d&1) == 1 ? 1 : 0)))	Number of odd digits in decimal representation of n.
+A208539	lambdin	1	n -> (n&1) == 1 ? E106365(n)./(2) : (E106365(n).+(ZV(3).*(ZV(2).^(n/2 - 1))))./(2)	3,3	a(2*n+1) = A106365(2*n+1)/2 for n > 0, a(2*n) = (A106365(2*n) + 3*2^(n-1))/2.
+A208540	lambdin	1	n -> (n&1) == 1 ? E106366(n)./(2) : (E106366(n).+(ZV(2).*(ZV(3).^(n/2))))./(2)	4,6	- _Andrew Howroyd_, Mar 12 2017
+A208541	lambdin	1	n -> (n&1) == 1 ? E106367(n)./(2) : (E106367(n).+(ZV(5).*(ZV(4).^(n/2)./(2))))./(2)	5,10	a(2n+1) = A106367(2n+1)/2 for n > 0, a(2n) = (A106367(2n) + 5*4^n/2)/2.
+A208542	lambdin	1	n -> (n&1) == 1 ? E106368(n)./(2) : (E106368(n).+(ZV(3).*(ZV(5).^(n/2))))./(2)	6,15	- _Andrew Howroyd_, Mar 12 2017
+A216184	decexp	0	() -> X091725.divide(CR.E).add(CR.E.multiply(X099285)).divide(CR.TWO)
+A220398	multia	1	"1,2,5,8,3,4,4,6,2,162,322,2"	(self, n) -> n%3 == 0 ? ZV(2) : (n%3 == 2 ? self.a(n - 1).*(2).-(2) : self.a(n - 3).-(1).^(2).*(2))	a(3*n+2) = 2*a(3*n+1) - 2; a(3*n+1) = 2*(a(3*n-2) - 1)^2
+ A227187	filtpos	0	0	new A007623()	(k, v) -> k == 0 || !Predicates.ZEROLESS.is(v)	Numbers n whose factorial base representation A007623(n) contains at least one nonleading zero.
+A230874	multia	1	"1"	(self, n) -> Z.TWO.^(self.a(Functions.QUOTIENT_CEILING.i(n, 2)))	a(1)=1; thereafter a(n) = 2^a(ceiling(n/2)).
+A241816	multia	0	"0"	(self, n) -> (n&1) == 1 ? self.a(n/2).*(2).+(1) : (n%4 == 0 ? self.a(n/2).*(2) : ZV(n - 1))	a(0) = 0; a(2*n+1) = 1+2*a(n), a(4*n) = 2*a(2*n), a(4*n+2) = 4n+1. - _Antti Karttunen_, Feb 21 2015
+A245240	polya	0	"[0,1]"	"x,B,x,+,rev"	new A010051()
+A248040	filnum	1	1	k -> SYN(Functions.DIGIT_SUM.l(k) * k) == SYN(k)	Numbers n such that n*digsum(n) contains the same distinct digits as n.
+A248209	filnum	1	1	k -> SYN(k - Functions.DIGIT_SUM.l(k)) == SYN(k)	Numbers n such that n - F007953(n) contains the same distinct digits as n.
+A261393	multia	0	"0"	(self, n) -> (n&1) == 0 ? self.a(n/2).*(2) : self.a(n/2).+(ZV(3).^(Functions.DIGIT_SUM.i(2, n/2)))	*a(n), and a(2*n+1) = a(n) + 3^F000120(n)
+A265158	multia	1	"1"	(self, n) -> (n&1) == 0 ? self.a(n/2).*(2) : self.a(n/2)./(2)
+A269854	multia	1	"1"	(self, n) -> (n&1) == 0 ? self.a(n/2).*(2) : D003961(self.a(n/2)).+(2)
+A285332	multia	0	"1,2"	(self, n) -> (n&1) == 0 ? D019565(self.a(n/2)) : D065642(self.a(n/2))
+A292374	multia	1	"1"	(self, n) -> (n&1) == 0 ? ZV(0) : self.a(D064989(n).longValueExact()).+(n % 4 == 1 ? 1 : 0)
+A292375	multia	1	"1"	(self, n) -> (n&1) == 0 ? self.a(n/2) : self.a(D064989(n).longValueExact()).+(n % 4 == 1 ? 1 : 0)
+A292376	multia	1	"0"	(self, n) -> (n&1) == 0 ? ZV(0) : self.a(D064989(n).longValueExact()).+((n % 4)/3)
+A321101	multia	0	"0"	(self, n) -> (n%3) == 0 ? ZV(0) : (n % 3 == 2 ? ZV(3).-(self.a(n - 1)) : (n % 9 == 1 ? ZV(1) : (n % 9 == 7 ? ZV(2) : ZV(3).-(self.a(n/3)))))	, for n >= 0
+A321103	multia	0	"1"	(self, n) -> (n%3) == 0 ? ZV(1) : (n % 3 == 2 ? ZV(2).-(self.a(n - 1)) : (n % 9 == 1 ? ZV(2) : (n % 9 == 7 ? ZV(0) : ZV(2).-(self.a(n/3)))))	, for n >= 0
+A321104	multia	0	"1"	(self, n) -> (n%3) == 0 ? ZV(1) : (n % 3 == 2 ? ZV(2).-(self.a(n - 1)) : (n % 9 == 1 ? ZV(0) : (n % 9 == 7 ? ZV(2) : ZV(2).-(self.a(n/3)))))	, for n >= 0
+A325644	parmof2	0	A103205	4
+A325645	parmof2	0	A103205	5
+A325692	parmof2	0	A103205	6
+A325693	parmof2	0	A103205	7
+A325805	parmof2	0	A103205	8
+A325829	parmof2	0	A103205	9
+A345210	decexp	-1	() -> CR.ONE.divide(CR.valueOf(12)).add(CR.ONE.divide(CR.FOUR).multiply(X061444)).subtract(CR.TWO.multiply(X225746))
+A353133	polya	0	"[1]"	"1,x,B,<1,+,^5,x,B,<1,dif,<2,1,+,*"	new A001006()
+A353230	holos	1	[[0],[108,-72],[-21,17],[1,-1]]	0,6	0	0
+A361526	holos	0	[0,-1909913600,4658451200,-1174307200,-5967890400,5291422800,1334382480,-3481053000,912643260,754447020,-475127100,1066160,69905980,-17911070,-1966095,1630705,-231199,-15615,8369,-1011,53,-1]	1, 6, 61, 892, 9235, 406653, 9252097, 211703640, 4854884951, 111393434474, 2556364657151, 58669111918759, 1346493713088921, 30903074145702047, 709250910676018829, 16277901048973195430, 373591513976691555433, 8574239967612098037826, 196786035424571581624487, 4516405444966622452095971, 103655313551758686421553745, 2378976858816405634281769075, 54599525126877251656281766165, 1253105146189576223001970952602, 28759819867025727059785156202737	0	0			0
+A361893	trilambn	0	0	0	(n, k) -> FA(n).*(BI(n - 1, k - 1))./(FA(n - k))	n! * binomial(n - 1, k - 1) / (n - k)!.	nonn,tabl	0..54	nyi	_Peter Luschny_
+A361938	multia	0	"1,0"	(self, n) -> self.a(n - 1).+(self.a(n - 2)).*(n/2)	a(0)=1, a(1)=0; a(n) = floor(n/2)*(a(n-1) + a(n-2)).	nonn	0..25	nyi	_Davide Oliveri_
+A361945	lambdan	0	n -> { String s = Long.toString(n, 3); final char ch = s.charAt(0); return new Z(ch == '0' ? "0" : (ch == '1' ? StringUtils.translate(s, "20", "02") : StringUtils.translate(s, "10", "01")), 3); }	If the ternary expansion of n starts with the digit 1, then replace 2's by 0's and vice versa; if the ternary expansion of n starts with the digit 2, then replace 1's by 0's and vice versa; a(0) = 0.	nonn,base,easy	0..6560	nyi	_R‚ąö¬©my Sigrist_
+A361946	lambdan	0	n -> { String s = Long.toString(n, 4); final char ch = s.charAt(0); return new Z(ch == '0' ? "0" : (ch == '1' ? StringUtils.translate(s, "23", "32") : (ch == '2' ? StringUtils.translate(s, "13", "31") : StringUtils.translate(s, "12", "21"))), 4); }	If the base-4  expansion of n starts with the digit 1, then replace 2's by 3's and vice versa; if it starts with the digit 2, then replace 1's by 3's and vice versa; if it starts with the digit 3, then replace 1's by 2's and vice versa; a(0) = 0.	nonn,base	0..8192	nyi	_R‚ąö¬©my Sigrist_
+A361947	lambdan	0	n -> { String s = Long.toString(n, 4); String r = s.replaceAll("0+\\Z", ""); final int len = r.length(); char ch = len == 0 ? '0' : r.charAt(len - 1); return new Z(ch == '0' ? "0" : (ch == '1' ? StringUtils.translate(s, "23", "32") : (ch == '2' ? StringUtils.translate(s, "13", "31") : StringUtils.translate(s, "12", "21"))), 4); }	If the rightmost nonzero digit in the base-4 expansion of n is the digit 1, then replace 2's by 3's and vice versa; if it is the digit 2, then replace 1's by 3's and vice versa; if it is the digit 3, then replace 1's by 2's and vice versa; a(0) = 0.	nonn,look,base	0..16384	nyi	_R‚ąö¬©my Sigrist_
+A398236	pmResRace	0	24	11,17	1,19	d -> d == -1	 for which pi_{24;11,17}(p) - pi_{24;1,19}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).   nonn,changed    1..45595        nyi     _Jianing Song_
+A398377	pmResRace	1	24	7,11	1,5	d -> d == -1	for which pi_{24; 7,11}(p) - pi_{24; 1,5}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).     nonn,changed    1..35309        nyi     _Jianing Song_
+A398408	decexp	0	() -> CR.THREE.multiply(X276712)
+A399035	multia	0	"1,0"	(self, n) -> Functions.BELL.z(n - 2).-(self.a(n - 1).*(2)).-(self.a(n - 2))	BellB[n - 2] - 2*a[n - 1] - a[n - 2], a[0] == 1, a[1] == 0}, a, {n, 0, 27}]] (* _Paolo Xausa_, Oct 17 2026 *)
+A399143	pmResRace	1	24	13,17	1,5	d -> d == -1	for which pi_{24;13,17}(p) - pi_{24; 1,5}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).    nonn,changed    1..14029        nyi     _Jianing Song_
+A399174	pmResRace	1	24	19,23	1,5	d -> d == -1	for which pi_{24;19,23}(p) - pi_{24; 1,5}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).    nonn,changed    1..76356        nyi     _Jianing Song_
+A401243	pmResRace	0	24	 5,19	1,23	d -> d == -1	 for which pi_{24; 5,19}(p) - pi_{24;1,23}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).    nonn,changed    1..49451        nyi     _Jianing Song_
+A401244	pmResRace	0	24	 7,17	1,23	d -> d == -1	 for which pi_{24; 7,17}(p) - pi_{24;1,23}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).    nonn,changed    1..11447        nyi     _Jianing Song_
+A401245	pmResRace	1	24	11,13	1,23	d -> d == -1	for which pi_{24;11,13}(p) - pi_{24;1,23}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).   nonn,changed    1..12190        nyi     _Jianing Song_
+A401696	mulr	1	(p, e) -> F000110(F000120(e))
+A401723	mulr	1	(p, e) -> p.*(e).^(e)	(e*p)^e.
+A402064	holos	0	[[0],[-105,15],[-298,46],[185,-47],[605,-146],[-262,76],[-37,34],[14,-17],[-4,-2],[2,1]]	1,1,3,7,21,49,151	0	0
+A402193	pmResRace	1	24	13,19	1,7	d -> d == -1	for which pi_{24;13,19}(p) - pi_{24; 1,7}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).    nonn,changed    1..11351        nyi     _Leandro Hector Gallego_ and _Jianing Song_
+A402194	pmResRace	1	24	17,23	1,7	d -> d == -1	for which pi_{24;17,23}(p) - pi_{24; 1,7}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).    nonn,changed    1..63288        nyi     _Leandro Hector Gallego_ and _Jianing Song_
+A402195	pmResRace	1	24	5,7	1,11	d -> d == -1	for which pi_{24;  5,7}(p) - pi_{24;1,11}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).     nonn,changed    1..77933        nyi     _Leandro Hector Gallego_ and _Jianing Song_
+A402196	pmResRace	1	24	13,23	1,11	d -> d == -1	for which pi_{24;13,23}(p) - pi_{24;1,11}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).   nonn,changed    1..14893        nyi     _Leandro Hector Gallego_ and _Jianing Song_
+A402197	pmResRace	1	24	17,19	1,11	d -> d == -1	for which pi_{24;17,19}(p) - pi_{24;1,11}(p) = -1, where pi_{m;a,b,...}(x) is the number of primes <= x which are congruent to a or b or ... (mod m).   nonn,changed    1..50269        nyi     _Leandro Hector Gallego_ and _Jianing Song_
+A402537	polya	0	"[1]"	"x,B,/n!"	new A088815()
+A402538	polyxa	0	"[1]"	"x,B,/n!"	0	4	new A088815()
+A402591	mulr	1	(p, e) -> e == 1 ? ZV(1) : (e >= 3 ? ZV(0) : is2(p) ? ZV(1) : ZV(0))	a(p) = 1, a(p^2) = 1 for p = 2 and 0 for p > 2, and a(p^e) = 0 for e >= 3.
+ A402796	lambdan	0	n -> PT(13*n + 6)
+A402798	lambdan	1	n -> F276085(n).mod(E071773(n))
+ A402824	lambdan	0	n -> PT(17*n + 5)
+ A402826	lambdan	0	n -> PT(19*n + 4)
+ A402827	lambdan	0	n -> PT(23*n + 1)
+ A402828	lambdan	0	n -> PT(29*n + 23)
+ A402831	lambdan	0	n -> PT(31*n + 22)
+A402847	mulr	1	(p, e) -> p.^(e).+(QV(p).^(e - 2).*(p.^(2).-(1)).*(e/2).num())
+A402848	mulr	1	(p, e) -> p.^(e).+(QV(p).^(e - 3).*(p.^(3).-(1)).*(e/3).num())
+A402849	mulr	1	(p, e) -> p.^(e).*((e + 1)/2 + 1).-((QV(p).^(e -1)).+(QV(p).^(e - 2).*((e - 1)/2)).num())
+A402850	mulr	1	(p, e) -> e == 1 ? p : p.^(e).*(e).-(p.^(e - 1).*(e - 2)).-(p.^(e - 2))
+A402851	mulr	1	(p, e) -> e <= 2 ? p.^(e) : p.^(e).*(e - 1).-(p.^(e - 1).*(e - 3)).-(p.^(e - 3))
+A402852	mulr	1	(p, e) -> e == 1 ? p.*(2).-(1) : p.^(e).*(3).-(p.^(e - 1).*(2))
+A402853	mulr	1	(p, e) -> is2(p) ? Z2(e - 1).*(e + 2) : (is3(p) ? ZV(2*e + 3).*(ZV(3).^(e - 1)) : p.^(e))
+A402854	mulr	1	(p, e) -> p.compareTo(ZV(3)) <= 0 ? p.^(e) : p.^(e).+(p.-(1).*(e).*(p.^(e - 1)))
+ A402901	lambdan	1	n -> SU(1, n, k -> GCD(Functions.QUOTIENT_CEILING.l(n, k), n))	a(n) = Sum_{k=1..n} gcd(ceiling(n/k), n).	nonn,easy,new	1..10000	nyi	_Wesley Ivan Hurt_
+ A402916	lambdan	1	n -> SD(n, d -> PHI(d).-(1).*(d))	a(n) = Sum_{d|n} d * (phi(d)-1).	nonn,easy,new	1..10000	nyi	_Wesley Ivan Hurt_
+ A402927	lambdan	0	n -> PT(121*n + 116)
+ A402928	lambdan	0	n -> PT(125*n + 99)./(125)
+ A402929	lambdan	0	n -> PT(289*n + 277)
+A402954	lambdan	0	n -> PT(361*n + 346)	, where p(k) is the number of partitions of k.	nonn,new	0..1000	nyi	_Karan Sharma_
+A402956	lambdan	0	n -> PT(529*n + 507)
+A402977	lambdan	0	n -> PT(625*n + 599)./(625)
