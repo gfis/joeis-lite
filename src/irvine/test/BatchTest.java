@@ -1,6 +1,7 @@
 package irvine.test;
 /*  Reads a subset of OEIS 'stripped', calls joeis sequences and compares the results
  *  @(#) $Id$
+ *  2026-12-17: V4.7: optional indexed input and finite end check
  *  2026-10-17: V4.6: AbstractSequence mSeq
  *  2026-03-09: V4.5: direct.a((long) n)
  *  2025-08-29: V4.4: respect offset in parameter testNext.index
@@ -45,6 +46,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence;
 import irvine.oeis.SequenceFactory;
+import irvine.oeis.producer.JavaProducer;
 
 /** Reads a subset of OEIS 'stripped', calls jOEIS sequence classes
  *  and compares the results
@@ -54,7 +56,7 @@ public class BatchTest {
   public final static String CVSID = "@(#) $Id$";
 
   /** This program's version */
-  private static String VERSION = "BatchTest V4.5";
+  private static String VERSION = "BatchTest V4.7";
 
   /** A-number of sequence currently tested */
   private String  aseqno;
@@ -100,6 +102,12 @@ public class BatchTest {
   private DirectSequence mDirectSeq; 
   /** Whether the sequence to be tested is an instance of DirectSequence */
   private boolean mIsDirect;
+
+  /** Read A-number, offset and terms as tab-separated fields. */
+  private boolean mIndexed;
+  /** Check termination only for explicitly complete lists. */
+  private boolean mFull;
+  private boolean mFailed;
 
   /** Allowed number of successive failures */
   private int     maxFailCount;
@@ -201,12 +209,15 @@ public class BatchTest {
    *  @param computed computed term list
    */
   public void printLog(String status, String expected, String computed) {
+    if (!"pass".equals(status)) {
+      mFailed = true;
+    }
     System.out.println(aseqno 
         + "\t" + (status.equals("FAIL") ? mDiff : mCount)
         + "\t" + status
         + "\t" + expected
         + "\t" + computed 
-        + "\t" + mSeq.getOffset()
+        + "\t" + (mSeq == null ? "" : mSeq.getOffset())
         );
   } // printLog
   
@@ -376,9 +387,16 @@ public class BatchTest {
       } // terms from 'stripped'
       if (! sequenceMayRun) {
         printLog("FATO", "timeout", String.format("%6d ms", timeDiff));
-      } else if (failCount == 0) {
-        if (verbosity >= 1) {
-          printLog( "pass", String.valueOf(timeDiff), " ms");
+      } else if (failure == 0 && failCount == 0) {
+        try {
+          if (mFull && seq.next() != null) {
+            mDiff = offset + mCount;
+            printLog("FAIL", "end of sequence", "extra term");
+          } else if (verbosity >= 1) {
+            printLog( "pass", String.valueOf(timeDiff), " ms");
+          }
+        } catch (RuntimeException exc) {
+          printLog("FATAL", "checking end of sequence", exc.toString());
         }
       } else if (failCount > 0) {
         printLog("FAIL", diffExpected, "computed:\t" + diffComputed);
@@ -448,17 +466,26 @@ public class BatchTest {
             System.out.println("#BT BatchTest read \"" + line + "\"");
           }
           if (line.startsWith("A")) { // valid A-number
-            String[] parts = line.split("\\s\\,?"); // 2 parts; line from strip.tmp is: aseqno space [comma term}+ 
+            String[] parts = mIndexed ? line.split("\\t", -1) : line.split("\\s\\,?");
             aseqno  = parts[0];
-            if (aseqno.compareTo(skipAseqno) > 0) { // not skipped
+            mSeq = null;
+            mCount = 0;
+            if (mIndexed && (parts.length != 3 || !aseqno.matches("A[0-9]{6}") || !parts[1].matches("-?[0-9]+")
+                || !parts[2].matches("-?[0-9]+(?:,-?[0-9]+)*+"))) {
+              printLog("FATAL", "expected A-number, offset and comma-separated terms", line);
+              continue;
+            }
+            if (mIndexed || aseqno.compareTo(skipAseqno) > 0) { // not skipped
               if (verbosity >= 2) {
                 System.out.println("#BT start\t" + aseqno + String.format("\t0x%x", seekPosition));
               }
               Sequence seq   = null; // invoke this sequence
               String message = "construction failed";
               try {
-                // seq = (Sequence) Class.forName("irvine.oeis.a" + aseqno.substring(1, 4) + '.' + aseqno).getDeclaredConstructor().newInstance();
-                seq = SequenceFactory.sequence(aseqno);
+                // In indexed tests, only the generated Java class should be tested, not a fallback producer.
+                seq = mIndexed
+                    ? SequenceFactory.sequence(aseqno, new JavaProducer())
+                    : SequenceFactory.sequence(aseqno);
               } catch (Throwable exc) {
                 // seq remains null for any errors
               }
@@ -468,7 +495,14 @@ public class BatchTest {
                 mIsDirect  = seq instanceof  DirectSequence;
                 mDirectSeq = mIsDirect    ? (DirectSequence) seq : null;
                 mOffset    = seq.getOffset();
-                if (readFromBFile) {
+                if (mIndexed) {
+                  if (mOffset != Integer.parseInt(parts[1])) {
+                    mDiff = mOffset;
+                    printLog("FAIL", "offset " + parts[1], "computed: " + mOffset);
+                  } else {
+                    testSequence(seq, parts[2].split(","));
+                  }
+                } else if (readFromBFile) {
                   if (parts.length > 0) {
                     testSequence(seq, parts[1].replaceAll("\\,\\Z", "").split("\\,")); // for fallback
                   } else {
@@ -485,16 +519,21 @@ public class BatchTest {
                 ((Closeable) seq).close();
               }
             } // not skipped
+          } else if (mIndexed && !line.trim().isEmpty() && !line.startsWith("#")) {
+            mFailed = true;
+            System.out.println("#BT invalid indexed row " + lineNo);
           } else { // commented out, empty ...
             System.out.println("#BT ignored: " + line);
           }
         } // line != null
       } // while ! eof
       charReader.close();
-      if ((new File(seekFileName)).delete()) {
-        System.out.println("#BT file " + seekFileName + " deleted");
-      } else {
-        System.out.println("#BT could not delete " + seekFileName);
+      if (seekFileName != null) {
+        if ((new File(seekFileName)).delete()) {
+          System.out.println("#BT file " + seekFileName + " deleted");
+        } else {
+          System.out.println("#BT could not delete " + seekFileName);
+        }
       }
     } catch (Throwable exc) {
        printLog("FATAL - cannot read \"" + fileName + "\"", exc.getMessage(), "Stack: " + getShortTrace(exc));
@@ -520,6 +559,8 @@ public class BatchTest {
           + "    -b   path       check against b-files in this directory (default: off)\n"
           + "    -d   level      debugging level: 0=none, 1=some, 2=more (default: 0)\n"
           + "    -dir max        compare results of a-method in DirectSequences up to this index (default: 16)\n"
+          + "    -indexed        tab-separated A-number, offset, comma-separated terms; exit 1 on failure\n"
+          + "    -full           like -indexed, also require next() == null after the last term\n"
           + "    -s   seekpos    seek to position (decimal or hex offset printed behind \"# start\" (default: 0x0)\n"
           + "    -t   seconds    interrupt a sequence after this time (default: 4 s)\n"
           + "    -u   limit      give up after limit terms (default: process whole b-file)\n"
@@ -532,6 +573,9 @@ public class BatchTest {
       String arg = args[iarg ++];
       if (false) {
 
+      } else if (arg.equals("-indexed") || arg.equals("-full")) {
+        mIndexed = true;
+        mFull = arg.equals("-full");
       } else if (arg.startsWith("-b")) {
         bFilePath = args[iarg ++];
         if (! bFilePath.endsWith("/")) {
@@ -604,6 +648,9 @@ public class BatchTest {
       System.out.println("#BT BatchTest reads from \"" + fileName + "\"");
     }
     System.out.println("# " + VERSION + " starting at " + String.format("0x%x", seekPosition) + " in " + fileName);
+    if (mIndexed && (readFromBFile || giveUpLimit > 0)) {
+      throw new IllegalArgumentException("Indexed input cannot be combined with -b or -u");
+    }
     processBatch(fileName);
   } // processArguments
 
@@ -611,7 +658,11 @@ public class BatchTest {
    *  @param args command line arguments: filename or "-"
    */
   public static void main(String[] args) {
-    (new BatchTest()).processArguments(args);
+    final BatchTest test = new BatchTest();
+    test.processArguments(args);
+    if (test.mIndexed && test.mFailed) {
+      System.exit(1);
+    }
   } // main
 
 } // BatchTest
