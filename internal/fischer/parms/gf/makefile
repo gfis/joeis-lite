@@ -37,7 +37,7 @@ all: \
 clean:
 	# rm *.tmp || :
 #----
-egfsi_old: egfsi_old1 egfsi_old2
+egfsi_old: egfsi_old1 egfsi_old2 egfsi_old3
 egfsi_old1: # align offset and expression
 	cut -f1-3,5-10 egfsi.2021-12.man \
 	| perl -ne 's{ }{}g; s{arc}{a}g; my @f = split(/\t/); if (length($$f[3]) == 0) { $$f[3] == $$f[4]; } '\
@@ -45,7 +45,7 @@ egfsi_old1: # align offset and expression
 	>        $@.tmp
 	head -n4 $@.tmp
 	wc -l    $@.tmp
-	cp -v    $@.tmp egfsi_old.txt
+	cp -v    $@.tmp ../egfsi_old.txt
 egfsi_old2: # convert to postfix and back, compare
 	fixpost   -ci 1 egfsi_old1.tmp | postfix -ci 1 \
 	>        $@.tmp
