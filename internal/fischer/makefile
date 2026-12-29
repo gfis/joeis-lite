@@ -3485,6 +3485,18 @@ holco:
 	head -n4 $@.gen
 	wc -l    $@.gen
 #----------------
+holhom: # extract non-homogenous parameters from holref.txt
+	grep -iP "[a-z]\t\d+\t\[\[?[1-9]" holref.txt > $@.tmp
+	tail -n4 $@.tmp
+	wc -l    $@.tmp
+#----
+holremdist: # extract dist != 0 from holref.txt
+	cat holref.txt \
+	| perl -ne 'my @f = split(/\t/); print if $$f[5] != 0;' \
+	>        $@.tmp
+	tail -n4 $@.tmp
+	wc -l    $@.tmp
+#----------------
 hologfm: # ogf -> hol with FPS, Maple 2022
 	grep -E "^A[0-9]" $(HOLREC)/hologf4.tmp \
 	| grep -vE "A115399|A274254" \
