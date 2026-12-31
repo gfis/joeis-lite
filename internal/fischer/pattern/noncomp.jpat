@@ -11,6 +11,6 @@ public class $(ASEQNO) extends NoncomputableSequence {
 
   /** Construct the sequence. */
   public $(ASEQNO)() {
-    super($(PARM1));
+    super($(OFFSET), NONCOMPUTABLE, $(PARM1));
   }
 }

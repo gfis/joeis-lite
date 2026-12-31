@@ -12,6 +12,6 @@ public class $(ASEQNO) extends FiniteSequence {
 
   /** Construct the sequence. */
   public $(ASEQNO)() {
-    super($(PARM1));
+    super($(OFFSET), FINITE, $(PARM1));
   }
 }

@@ -12,6 +12,6 @@ public class $(ASEQNO) extends BriefSequence {
 
   /** Construct the sequence. */
   public $(ASEQNO)() {
-    super($(PARM1));
+    super($(OFFSET), BRIEF, $(PARM1));
   }
 }
