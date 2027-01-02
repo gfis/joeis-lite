@@ -1,0 +1,81 @@
+---- 2026-12-27 21:48:38
+A089073	lambdan	1	n -> { final long k = n/2; return BI(new Q(3*k - 1, 2), k)./(2*(k + 1)).*((n & 1) == 0 ? 1 : 2).*(ZV(4).^(k)).num(); }	a(2k) = 4^k*binomial((3k-1)/2, k)/[2(k+1)], a(2k+1) = 2a(2k).
+A102842	filtpos	1	1	new A000019()	(k, v) -> k <= 2 || v.equals(Z.TWO)
+A124938	multraf	1	(self, n) -> self.s(0).-(self.s(1))	""	new A002106(), new A124937()
+A132221	multraf	1	(self, n) -> self.s(0).-(self.s(1))	""	new A002106(), new A000019()
+A134469	decexp	0	() -> X059750.divide(X019727)
+A143301	decexp	0	() -> CR.ONE.subtract(X246849)
+A161786	filter	1	new A000040()	p -> { final int[] dc = ZUtils.digitCounts(p); int i = 10; while (--i >= 0) { if (dc[i] == 4) { return true; }} return false; }	four
+A161796	filter	1	new A000040()	p -> { final int[] dc = ZUtils.digitCounts(p); int i = 10; while (--i >= 0) { if (dc[i] == 5) { return true; }} return false; }	five
+A161824	filnum	1	0	k -> F010060(k).equals(F010060(k + 6))
+A161848	filter	1	new A000040()	p -> { final int[] dc = ZUtils.digitCounts(p); int i = 10; while (--i >= 0) { if (dc[i] == 3) { return true; }} return false; }	three
+A161850	filter	1	new A161986()	PRIME	consisting of all terms that are prime.
+A161921	filter	0	new A053445()	(k, v) -> (k&1) == 1	The bisection J053445(2n+1).	easy,nonn	0..2500	nyi	_Alford Arnold_
+A161973	filter	1	new A136251()	PRIME
+A161985	tablamb	0	0	n -> new Integer[] {n, 3*n + 1}	(n, k) -> ZV(k.equals(n) ? 2*n + 1 : k)	Table read by rows: the number 2n+1 followed by the numbers n+1 to 3n+1.	nonn,tabf,less	0..81	nyi	_Juri-Stepan Gerasimov_
+A161990	filter	1	new A002808()	(k, v) -> GPF(k).equals(GPF(v))	Composites which have the same largest prime factor as their index.	nonn	1..4262	nyi	_Juri-Stepan Gerasimov_
+A161994	filter	1	new A002808()	v -> !v.mod(SOPFR(v)).testBit(0)	Composites with an even remainder if divided by the sum of their prime factors.	nonn,easy	1..1000	nyi	_Juri-Stepan Gerasimov_
+A162000	filter	1	new A000040().skip(1)	p -> { final Z p2 = p.+(Functions.NEXT_PRIME.z(p)); return !PP(p2.+(1)) && ! PP(p2.-(1)); }	Primes with the property that p + nextprime(p) +/- 1 is not prime.	nonn	1..45	nyi	Milton L. Brown (miltbrown(AT)earthlink.net)
+A162015	filnum	1	1	k -> { final String s = Long.toString(Functions.DIGIT_SUM.l(k)); return Long.toString(k).indexOf(s) >= 0 && ZV(k).^(2).toString().indexOf(s) >= 0; }	n and of n^2.	nonn,base	1..2500	nyi	_Claudio Meller_
+A162016	filnum	1	1	k -> { final String s = Long.toString(Functions.DIGIT_SUM.l(k)); return Long.toString(k).indexOf(s) >= 0 && ZV(k).^(3).toString().indexOf(s) >= 0; }	k and of k^3.	nonn,base	1..10000	nyi	_Claudio Meller_
+A162017	filnum	1	1	k -> { final String s = Long.toString(Functions.DIGIT_SUM.l(k)); return Long.toString(k).indexOf(s) >= 0 && ZV(k).^(2).toString().indexOf(s) >= 0 && ZV(k).^(3).toString().indexOf(s) >= 0; }	k, of k^2 and of k^3.	nonn,base	1..10000	nyi	_Claudio Meller_
+A162141	filter	1	new A000040()	p -> { final Q q3 = new Q(p.+(3839), 3840); return q3.isInteger() && PP(q3.num()); }	Primes p such that (p+3839)/3840 is also a prime number.	nonn,less	1..29	nyi	_Vladimir Joseph Stephan Orlovsky_
+A162302	filnum	1	1	k -> F000203(k).+(28).mod(k) == 0L
+A162317	filnum	1	1	k -> PP(Math.abs(TAUi(k + 1) - TAUi(k)))	A positive integer k is included if |d(k+1) - d(k)| is a prime, where d(k) is the number of divisors of k.	nonn	1..1000	nyi	_Leroy Quet_
+A162491	lambdan	0	n -> LPF(Z2(n).+(3))	Least prime dividing 2^n+3.	nonn	0..699	nyi	_M. F. Hasler_
+A162498	sintrif	1	(term, n) -> term.abs()	""	new A055325()	(n, k) -> SU(0, k, j -> Z_1(j).*(BI(n, j)).*(ZV(k + 1 - j).^(n - 1)))
+A162565	filter	1	new A000040()	p -> p.-(1).mod(p.-(Functions.PREV_PRIME.z(p))).isZero()	such that (p-q) divides (p-1), where q is the greatest prime < p.	nonn	1..1000	nyi	_Leroy Quet_
+A162566	filter	1	new A000040()	p -> p.+(1).mod(Functions.NEXT_PRIME.z(p).-(p)).isZero()	where (q-p) divides (p+1), where q is the least prime > p.	nonn	1..1000	nyi	_Leroy Quet_
+A162658	filter	1	new A000040()	p -> { final int s = Functions.DIGIT_MIN.i(p) + Functions.DIGIT_MAX.i(p); return s > 2 && PP(s); }	Primes such that the sum of its smallest and largest decimal digits is an odd prime.	nonn,base	1..49	nyi	_Parthasarathy Nambi_
+A162687	lambdan	1	n -> new Z(FSIT(n, "0", (x, p, e) -> p.toString(2) + x), 2)./(2)	Write the distinct primes dividing n in binary, in order with the largest prime on the left and smallest on the right. Concatenate, and convert to decimal to get a(n).	base,nonn	1..20000	nyi	_Leroy Quet_
+A162798	sintrif	1	(term, n) -> term./(2)	""	new A160161().skip(1)	a(n) = J160161(n+1)/2.	nonn	1..64	nyi	_Omar E. Pol_
+A162799	sintrif	1	(term, n) -> term./(4)	""	new A160161().skip(2)	a(n) = J160161(n+2)/4.	nonn	1..69	nyi	_Omar E. Pol_
+A162904	filtraf	1	(self, n) -> { final Z x = self.s(0).-(2); return PP(x) ? x : null; }	""	new A000292()	of the form A000292(k)-2.
+A162947	filnum	1	1	k -> ZV(k).^(3).equals(Functions.POD.z(k))	Numbers k such that the product of all divisors of k equals k^3.	nonn,easy	1..1000	nyi	_Claudio Meller_
+A162948	filnum	1	2	k -> LPF(k).equals(Functions.DIGIT_SUM.z(k))	Numbers with a sum of digits equal to their smallest prime factor.	nonn,base	1..10000	nyi	_Claudio Meller_
+A168007	multia	1	"1,2,4,3"	(self, n) -> { final Z x = self.a(n - 1); return !x.testBit(0) ? x.-(1) : x.+(LPF(x)); }	a(n+1) = a(n) - 1; otherwise a(n+1) = a(n) + A020639(a(n))
+A168008	diffs	1	new A168007()
+A168039	lambdan	0	n -> CV(3*n).sqrt().round().^(2)	Squares closest to 3*n.
+A168042	filter	1	new A167707()	v -> v.toString().matches("[0149]+")
+A168047	filtpos	1	1	new A167706()	(k, v) -> v.mod(k) == 0L
+A168068	arrlamb	0	0	0	1	(n, k) -> (k&1) == 1 ? ZV(k) : Z2(n).*(k/2)	read by antidiagonals: T(n,2k+1) = 2k+1. T(n,2k) = 2^n*k
+A168139	filter	1	new A000290()	v -> Predicates.SQUARE.is(Functions.DIGIT_LENGTH.i(v)) && Predicates.SQUARE.is(Functions.DIGIT_SUM.z(v))	Squares whose sum and number of digits are also squares.
+A168145	filnum	1	1	k -> PHI(k).-(PI(k)).abs().isOne()	Numbers n such that to abs(phi(n) - pi(n)) = 1.
+A168158	filtpos	1	1	new A168157()	PRIME
+A168163	filter	1	new A005384()	p -> PP(new Z(p.toString() + p.*(2).+(1).toString()))	Sophie Germain primes p such that the concatenation of p and 2p+1 is again prime.	base,nonn	1..1000	nyi	_M. F. Hasler_
+A168164	filter	1	new A000040()	p -> PP(new Z(p.toString() + p.*(2).+(1).toString()))	Primes p such that the concatenation of p and 2p+1 is again prime.	base,nonn	1..1000	nyi	_M. F. Hasler_
+A168254	filnum	0	0	k -> { final Z x = ZV(k).*(k).*(k + 1); return PP(x.+(3) ) && PP(x.+(5)); }	Numbers n with property that n^3+n^2+{3,5} are twin primes
+A168356	multraf	1	(self, n) -> self.s(1).-(self.s(0))	""	new A000796(), new A000796().skip(2)
+A168394	sintrif	1	(term, n) -> MU(term)	""	new A072568()
+A168532	triprod	1	A054525	A168021
+A168533	triprod	1	A000012	A168532	, as infinite lower triangular matrices.	nonn,tabl	1..91	nyi	_Gary W. Adamson_
+A168534	triprod	1	A168532	A000012	Triangle read by rows, A168532 * F000012; as infinite lower triangular matrices.	nonn,tabl	1..78	nyi	_Gary W. Adamson_
+A170817	lambdan	1	n -> FSIT(n, ZV(1), (x, p, e) -> x.*(p.mod(4) == 1L ? p : ZV(1)))	a(n) = product of distinct primes of form 4k+1 that divide n.	nonn,mult,easy	1..1000	nyi	_N. J. A. Sloane_
+A171081	dead	0	A007783	dupl	NotYetImplemented	Duplicate of A007783.
+A173397	partsun	1	new A000019()	Partial sums of A000019.
+A173407	partsun	1	new A002106()
+A178005	dead	0	A268706	erro	NotYetImplemented	Erroneous duplicate of A268706.
+A179258	dead	0	A403793	erro	NotYetImplemented	Erroneous version of A403793.
+A193087	decexp	0	() -> CR.ONE.subtract(X193089)
+A245739	decexp	1	() -> CR.ONE_THIRD.multiply(X245725.add(CR.SIX.log()))
+A245740	decexp	0	() -> CR.ONE.divide(CR.SIX).multiply(X245725.add(CR.valueOf(15).log()))
+A256392	decexp	0	() -> X394002.divide(Zeta.zeta(2))
+A265279	holos	3	[[0],[3273984,-689472,36288],[15449136,-3660336,216864],[7138560,-1963008,135648],[-18002280,5979096,-493776],[8143440,-3324180,334380],[-1517508,798164,-101816],[115968,-86808,15132],[-2520,3486,-966],[0,-17,17]]	1,5,30,196,1348,9603,70210,523732,3969948,30490434	0	0
+A331720	holos	0	[0,-1,4,-3,-5,3,5,11,-21,-5,11,5,11,-26,9,2,2,9,-26,11,5,11,-5,-21,11,5,3,-5,-3,4,-1]	1, 5, 23, 93, 332, 1062, 3117, 8399, 21051, 49451, 109698, 231230, 465900, 901425, 1681989, 3037536, 5325888, 9090899, 15142996, 24666286, 39362922, 61640596, 94857519, 143634992, 214257194, 315170628, 457612524, 656384209, 930806485	0	0			0
+A354620	holos	1	[0,4,0,0,0,0,0,0,-1]	1, 2, 3, 4, 6, 8, 9, 11, 12, 16, 24, 32, 33, 36	0	0			0
+A378310	holos	3	[0,262144,-4046848,26541056,-97204032,220365648,-324802960,318747000,-210131908,92950997,-27373037,5315196,-675990,55478,-2824,81,-1]	4, 501, 27691, 1000430, 28660045, 709969045, 15931125520, 332960689389, 6599438382967, 125587204390362, 2314904045905413, 41599976407894913, 732429612768539868, 12682624111114267205, 216635366754307768899	0	0			0
+A378811	holos	1	[0,1,0,0,-3,0,0,3,0,0,-1]	0,2,3,12,5,3,14,8,3,25,11,3,39,14,3,56,17	0	0			0
+A379848	holos	1	[0,512,-5312,23120,-55096,78936,-70610,39935,-14278,3193,-431,32,-1]	1,29,377,3853,35119,300607,2482379,20087189,160776633,1280044341	0	0			0
+A385919	dead	0		erro	NotYetImplemented	Incorrect version of Number of non-isomorphic round-robin tourn
+A391916	holos	3	[0,-4,-4,7,30,24,-60,-78,1,186,123,-164,-235,-151,350,260,-126,-300,-124,450,-80,-258,219,-79,14,-1]	77,192,523,1389,3718,10048,27377,75239,208502,582141,1636305,4626548,13148533,37534128,107557937,309242349,891663491,2577397759,7466156079,21668293968,62988073938,183360687221,534427741078,1559328619873,4553991213479	0	0			0
+A392513	decexp	1	() -> CR.FIVE.multiply(X073012).subtract(X392512).subtract(X392514.divide(CR.THREE))
+A399433	parmof4	0	A082182	54	+53	107
+A399799	parmof4	0	A082182	55	+54	109
+A400147	holos	1	[0,-8,8,-8,9,-9,9,-1,1,-1]	1,2,2,15,21,21,127,170	0	0			0
+A402990	holos	1	[0,-1,2,1,-4,1,2,-1]	3, 10, 26, 53, 89, 145, 212, 307, 415	0	0			0
+A403738	filnum	1	1	k -> Functions.OMEGA.i(FA(k).+(1)) >= 2		Numbers k such that k! + 1 is divisible by at least two distinct primes.	nonn,new	1..65	nyi	_Stefano Spezia_
+A403742	filnum	1	1	k -> Functions.OMEGA.i(FA(k).-(1)) >= 2	Numbers k such that k! - 1 is divisible by at least two distinct primes.	nonn,new	1..66	nyi	_Stefano Spezia_
+A403862	sintrif	1	(term, n) -> term.-(RAD(term))	""	new A001694()	a(n) = s(n) - rad(s(n)), where s = J001694 and rad = F007947.	nonn,easy,new	1..10000	nyi	_Michael De Vlieger_
+A403953	rambdan	1	n -> new Q(SU(1, n, k -> GCDl(k, n) == 1L ? ZV(k).^(2) : ZV(0)), ZV(n).^(2))	a(n) = numerator((1/n^2)*Sum_{k=1..n, gcd(k,n)=1} k^2).	nonn,frac,look,easy,new	1..10000	nyi	_Stefano Spezia_
+A403954	rambdad	1	A403953	a(n) = denominator((1/n^2)*Sum_{k=1..n, gcd(k,n)=1} k^2).	nonn,frac,easy,look,new	1..10000	nyi	_Stefano Spezia_
+A403969	parmof4	0	A082182	51	+50	101

@@ -1,0 +1,125 @@
+---- 2026-12-21 21:12:37
+A061137	holos	0	[[0],[6865689600,-27998398080,50890630752,-55171083904,40114614152,-20793374084,7955666136,-2291175733,501236296,-83349112,10453432,-971362,64752,-2924,80,-1],[203212800,-696810240,1026317376,-870546688,477828384,-179827120,47760548,-9042264,1213212,-112640,6876,-248,4],[2903040,-8212608,9381600,-5789440,2154600,-506184,75600,-6960,360,-8],[3548160,-11094912,14501216,-10611792,4870232,-1476468,301140,-40968,3568,-180,4],[3104640,-10872288,16405312,-14272368,8026392,-3082574,828520,-156310,20328,-1738,88,-2],[40320,-118944,143216,-93688,36876,-9016,1344,-112,4],[-19680,66776,-95768,77120,-38761,12693,-2722,370,-29,1],[768,-1792,1520,-600,112,-8],[552,-1096,544,181,-264,98,-16,1],[2696,-7824,9072,-5523,1929,-391,43,-2],[-68,138,-109,49,-11,1],[1068,-1562,881,-248,35,-2],[-888,1200,-624,159,-20,1]]	0,0,1	0	0
+A092475	setOperator	1	BxC	new A049492(), new A156104()
+A106573	filter	1	new A106547()	NONZERO	Annnwith 0s removed	0	J106547
+A112643	setOperator	1	BxC	new A087248(), new A005408()
+A114642	multia	1	"1,2"	(self, n) -> Z.ONE.shiftLeft(self.a(n - 1).intValueExact() + (self.a(n - 2).bitLength() - 1))	a(n) = 2^(log_2(a(n-2))+a(n-1)), a(1)=1, a(2)=2.
+A124590	setOperator	1	B-C	new A000040(), new A083371()
+A131839	sintrif	1	(term, n) -> D031286(term)	""	new A014566()
+A133447	setOperator	1	BxC	new A100959(), new A007592()
+A136151	setOperator	1	BxC	new A008864(), new A007774()
+A137796	setOperator	1	BxC	new A092216(), new A046133()
+A142959	filnum	1	1	k -> { final Z fk = FA(k); final Z fk21 = fk.^(2).+(1); return PP(fk21.+(fk)) && PP(fk21); }	Numbers k such that both (k!)^2 + k! + 1 and (k!)^2 + 1 are prime.setOperator	0	BxC	new A046029(), new A051856()
+A143065	convprod	0	1,-1	new A143064(), new A010054()	0
+A152787	setOperator	1	BxC	new A152786(), new A014574()
+A154524	filter	1	new A057825()	PRIME
+A154525	filter	0	new A049537()	PRIME
+A157901	trilambn	0	0	0	(n, k) -> SU(0, n, j -> T157898(j, k))	
+A161676	setOperator	0	BxC	new A000043(), new A007510()
+A164130	setOperator	1	BxC	new A133529(), new A087679()
+A164566	setOperator	1	BxC	new A136052(), new A023225()
+A167023	setOperator	1	BxC	new A124936(), new A000045()
+A167597	setOperator	1	BxC	new A001043(), new A014574()
+A168252	setOperator	1	BxC	new A005117(), new A167707()
+A168270	setOperator	1	BxC	new A005117(), new A167706()
+A169654	trilambn	1	1	1	(n, k) -> T169653(n, k).-(T169653(n, 1)).+(1)	Triangle T(n, k) = A169643(n, k) - A169653(n, 1) + 1, read by rows.
+A172411	filnum	1	1	k -> { final Z k2 = Z2(k); return PP(k2.+(9)) && PP(k2.+(27)); }	Numbers k such that 2^k+9 and 2^k+27 are prime.
+A172479	trilambn	0	0	0	(n, k) -> PR(1, n, i -> F000009(i))./(PR(1, k, i -> F000009(i)).*(PR(1, n - k, i -> F000009(i))))
+A173875	setOperator	1	BxC	new A005385(), new A048161()
+A173903	setOperator	1	BxC	new A091513(), new A091515()
+A175173	filter	0	new A059242()	PRIME
+A182775	filter	0	new A134810()	v -> !PP(v)
+A183150	filter	0	new A050801()	SEMIPRIME
+A187222	filter	1	new A187220()	PRIME
+A207374	setOperator	1	BxC	new A002808(), new A183010()
+A212276	filter	0	new A004148()	PRIME
+A212642	sintrif	1	(term, n) -> D085082(term)	""	new A181800()
+A215704	polyx	0	"[1],[1,1]]"	"p1,p1,^3,pow"	0	1
+A217048	setOperator	1	BxC	new A001358(), new A072960()
+A218697	setOperator	1	BxC	new A154778(), new A001358()
+A219034	trilambn	0	0	0	(n, k) -> E105785(n - k).*(BI(n, k))		E105785
+A230363	setOperator	0	BxC	new A014133().adjust(1, 1), new A000142()
+A230809	setOperator	1	BxC	new A005384(), new A142799()
+A238889	trilambn	0	0	0	(n, k) -> k == 0 ? ZV(1) : H238888(n, k).-(H238888(n, k - 1))	fork>(\d+),T(n,(\d+))=(\d+)	1,0,0,1	H238888,H238888
+A242413	filfix	1	new A242415()	Numbers in whose prime factorization the first differences of indices of distinct primes form a palindrome; fixed points of E242415.
+A242417	filfix	1	new A242419()	Numbers in whose prime factorization both the first differences of indices of distinct primes and their exponents form a palindrome; fixed points of J242419.
+A245461	decexp	0	() -> X115369.divide(X000796)
+A245725	decexp	0	() -> CR.valueOf(15).multiply(CR.THREE.sqrt()).multiply(X086724).divide(CR.FOUR.multiply(CR.PI))
+A251673	setOperator	1	BxC	new A029742(), new A002778()
+A256061	trilambn	0	0	0	(n, k) -> SU(0, k, i -> Z_1(i).*(BI(k, i)).*(U290605(n, k - i )))	0,1
+A256069	trilambn	0	0	0	(n, k) -> SU(0, k, i -> Z_1(i).*(BI(k, i)).*(T246106(n, k - i )))	0,1
+A261091	lambdan	0	n -> E219642(D000071(n + 2)).-(E219642(D000071(n + 1)))
+A282872	setOperator	0	BxC	new A003325(), new A051387()
+A285272	holos	1	[0,-1024,4224,-7232,6696,-3660,1206,-233,24,-1]	3,21,179,1607,14087,119749,994775,8139609,65978747,531817661	0	0			0
+A291907	setOperator	1	BxC	new A023693(), new A023699()
+A301561	setOperator	0	BxC	new A000045(), new A007304()
+A316095	filtpos	1	1	new A125115()	3	Sequenceis{m|Annn(m)=(\d+)}	3	J125115
+A316096	filtpos	1	1	new A125115()	4	Sequenceis{m|Annn(m)=(\d+)}	4	J125115
+A316097	filtpos	1	1	new A125115()	6	Sequenceis{m|Annn(m)=(\d+)}	6	J125115
+A317826	lambdan	0	n -> D001055(E276076(n))	=Annn(Annn(n))
+A320119	convprod	0	-1	new A300446()	0
+A329655	arrlamb	1	1	1	-1	(n, k) -> SU(1, k, j -> BI(n, j).*(BI(k, j)).*(FA(j)))	U088699(n, k).-(1)	T(n,k) = Sum_{j=1..k} binomial(n,j)*binomial(k,j)*j!.
+A331292	lambdan	1	n -> D007949(D246277(E324886(n)))
+A337095	setOperator	1	BxC	new A084146(), new A000040()
+A338670	decexp	0	() -> CR.THREE.subtract(CR.E).divide(CR.TWO)
+A339017	polyx	0	"[1],[1,1,1/2,1/6]"	"2,x,exp,p1,-,*,exp"	0	1
+A353459	lambdan	1	n -> E353457(n).+(E353457(D064989(n)))
+A355637	filfix	1	new A355636()	The fixed points of J355636.
+A355648	filfix	1	new A355647()	The fixed points of J355647.
+A365503	sintrif	0	(term, n) -> D006667(term)	""	new A248037()
+A369032	lambdan	1	n -> D014963(D241909(n))
+A369033	sintrif	1	(term, n) -> D014963(term)	""	new A241916()
+A369060	lambdan	1	n -> D014963(E356867(n))
+A377806	decexp	1	() -> CR.ONE.add(CR.ONE.divide(CR.ONE.subtract(X377849))).sqrt().divide(CR.TWO)
+A377807	decexp	1	() -> CR.ONE.divide(CR.ONE.subtract(X377849)).sqrt().divide(CR.TWO)
+A377997	decexpr	1	() -> CR.PI.subtract(REALS.acos(CR.TWO.divide(CR.THREE).multiply(X377849).add(CR.ONE_THIRD)))
+A379795	n2add1	1	A379882	0	2
+A379892	decexpr	0	() -> REALS.acos(X377849.divide(X377849.subtract(CR.TWO)))
+A380138	sintrif	1	(term, n) -> D025586(term)	""	new A006877()
+A383980	holos	0	[0,1,-2,1,-1,2,-1]	0,0,0,3,6,10,14,20,25,31,39	0	0			0
+A391580	filtpos	1	1	new A391571()	(k, v) -> v.compareTo(ZV(k)) > 0	Numbers k for which A391571(k) > k.
+A391581	filtpos	1	1	new A391571()	(k, v) -> v.equals(ZV(k)) && Long.toString(k, 2).indexOf("11") >= 0	Numbers k whose binary expansion contains 2 adjacent 1s and A391571(k) = k.
+A391633	trilambn	0	0	0	(n, k) -> SU(0, n, j -> BI(4, j).*(S2(n, k + j)).*(FA(k + j)))	0,4,2
+A391635	trilambn	0	0	0	(n, k) -> SU(0, n, j -> BI(5, j).*(S2(n, k + j)).*(FA(k + j)))	0,5,2
+A397876	parmof4	0	A082182	32	+31	63
+A398267	holos	1	[0,-1,265,-17736,457655,-5699687,38357160,-146975161,327381265,-427427424,327381265,-146975161,38357160,-5699687,457655,-17736,265,-1]	530,69506,11764940,2081910338,372215769650,66719103966428,11967276600019970,2146919662530893186,385173060483327211040,69103674829093445604386,12397888341716195416737410,2224306586353625184144601148,399063186706121063472016757330
+A399892	holos	1	[0,-1,48,-624,1154,-624,48,-1]	0,20,960,33120,1013840,29092800	0	0			0
+A400059	holos	0	[0,-1,3,0,-4,6,-8,5,-1]	11,16,31,76,191,476,1211	0	0			0
+A400076	holos	3	[0,-2,0,-1,3,0,1,-1]	4,9,11,22,43,65	0	0			0
+A400077	holos	1	[0,16,-20,-4,7,2,-1]	1,9,25,97,313	0	0			0
+A400449	parmof4	0	A082182	40	+39	79
+A400725	filnum	1	1	k -> SF(ZV(4).^(k).-(ZV(3).^(k)))	Numbers k such that 4^k - 3^k is squarefree.	nonn	1..66	nyi	_Clark Kimberling_
+A401313	holos	0	[0,1,-1,-4,4,6,-6,-4,4,1,-1]	0,1,543,600,4708,4983,18705,19468,51876	0	0			0
+A401557	lambdan	1	n -> E206369(n).-(D046951(n))
+A402662	decexp	-1	() -> CR.TWO.multiply(CR.PI).log().subtract(CR.TWO).add(CR.GAMMA).subtract(CR.GAMMA.pow(2))
+A402708	holos	0	[0,-2,3,4,-1]	1,1,7	0	0			0
+A402958	mulr	1	(p, e) -> (e&1) == 1 ? p.^(e) : p.^(e).*(2).-(1)	a(p^e) = p^e for e odd, and 2*p^e-1 for e even.
+A402959	mulr	1	(p, e) -> e % 3 != 0 ? p.^(e) : p.^(e).*(2).-(1)	a(p^e) = 2*p^e - 1 if e is a multiple of 3, and p^e otherwise.
+A402961	mulr	1	(p, e) -> e > 2 ? p.^(e) : p.^(e).*(2).-(1)	a(p^e) = 2*p^e - 1 for e <= 2, and a(p^e) = p^e for e >= 3.
+A402962	mulr	1	(p, e) -> e < 2 ? p : p.^(e).*(2).-(1)	a(p) = p, and a(p^e) = 2*p^e - 1 for e >= 2.
+A402963	mulr	1	(p, e) -> e <= 2 ? p.^(e) : p.^(e).*(2).-(1)	a(p) = p^e for e <= 2, and a(p^e) = 2*p^e - 1 for e >= 3.
+A402964	mulr	1	(p, e) -> (e&1) == 0 ? p.^(e) : p.^(e).*(2).-(1)	a(p) = p^e for e even, and a(p^e) = 2*p^e - 1 for e odd.
+A402965	mulr	1	(p, e) -> p.compareTo(ZV(2)) <= 0 ? p.^(e) : p.^(e).*(2).-(1)	a(2^e) = 2^e, and a(p^e) = 2*p^e - 1 for p >= 3.
+A402966	mulr	1	(p, e) -> p.compareTo(ZV(3)) <= 0 ? p.^(e) : p.^(e).*(2).-(1)	a(2^e) = 2^e, and a(p^e) = 2*p^e - 1 for p >= 3.
+A402967	mulr	1	(p, e) -> p.compareTo(ZV(3))  > 0 ? p.^(e) : p.^(e).*(2).-(1)	a(p^e) = 2*p^e - 1 for p <= 3, and a(p^e) = p^e for p >= 5.
+A403284	holos	3	[0,-1,0,0,0,0,6,0,0,0,0,-15,0,0,0,0,20,0,0,0,0,-15,0,0,0,0,6,0,0,0,0,-1]	4,4,5,26,21,8,54,35,11,96,26,259,95,16,289,54,836,205,21,682,92,2124,380,26,1377,140,4611,635,31,2496, 198, 8959, 985, 36, 4181, 266, 16029, 1445, 41, 6594	0	0			0
+A403299	holos	0	[0,1,-2,-2,6,0,-6,2,2,-1]	0,0,4,18,57,132,271,488	0	0			0
+A403333	holos	1	[0,-1,8,-18,8,-1]	1,12,77,408	0	0			0
+A403352	decexp	0	() -> X228725.divide(CR.TWO)
+A403353	decexp	0	() -> X222068.subtract(CR.ONE.divide(CR.FOUR))
+A403356	decexp	0	() -> CR.TWO.multiply(X001620).add(X002162).divide(CR.FOUR)
+A403357	decexp	0	() -> X001620.add(X016629).subtract(CR.TWO).divide(CR.FOUR)
+A403378	parmof4	0	A082182	27	+26	53
+A403415	polya	0	"[1]"	"1,x,B,^2,/"	new A004011()
+A403416	convprod	0	1,-1	new A006352(), new A013973()	0
+A403417	convprod	0	2,-1	new A006352(), new A013973()	0
+A403490	holos	0	[0,1,0,0,0,0,0,-1]	1,0,0,2,0,0	0	0			0
+A403578	holos	0	[0,1,-9,36,-84,126,-126,84,-36,9,-1]	213034831,151768493,106460621,73415729,49679363,32914361,21293273,13405471,8177549	0	0			0
+A403608	lambdan	0	n -> D023416(F000217(n))
+A403668	decexp	0	() -> CR.valueOf(21).multiply(Zeta.zeta(3)).divide(CR.FOUR).subtract(CR.valueOf(983).divide(CR.valueOf(162))).divide(CR.PI.pow(4)).add(CR.ONE.divide(CR.EIGHT))
+A403716	polya	0	"[1]"	"x,B,^11,x,C,*"	new A003114(), new A003106()
+A403717	polya	0	"[1]"	"x,B,x,C,^11,*"	new A003114(), new A003106()
+A403718	polyxa	0	"[1]"	"x,B,x,C,>1,3,*,-"	1	0	new A053263(), new A053267()
+A403756	lambdan	0	n -> PHI(2*n + 1)./(Z2(Functions.OMEGA.i(2*n + 1)))	a(n) = phi(2*n+1)/2^omega(2*n+1)
+A403837	polya	0	"[1]"	"x,B,x,C,/"	new A003114(), new A000009()
+A403838	polya	0	"[1]"	"x,B,x,C,/"	new A003106(), new A000009()

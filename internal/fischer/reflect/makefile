@@ -137,7 +137,7 @@ dirarr_reflect: # extract all sequences with keywords "tabl|tabf" that implement
 	wc -l    dirarr.tmp
 dirarr_load:
 	$(DBAT) -f $(COMMON)/dirarr.create.sql
-	grep -E "^A[0-9]+" dirarr.tmp dirarr.man \
+	grep -h -E "^A[0-9]+" dirarr.tmp dirarr.man \
 	| perl -ne 'my ($$aseqno, $$offset1, $$superclass) = split(/\t/); print join("\t", $$aseqno, "dirarr", $$offset1, "", "") . "\n";'\
 	| $(DBAT) -r dirarr
 	# $(DBAT) "INSERT INTO dirarr values('A006942', 0, 'dirarr', '', '');"
@@ -154,7 +154,7 @@ direct_reflect: # extract all sequences that implement DirectSequence
 	wc -l    direct.tmp
 direct_load:
 	$(DBAT) -f $(COMMON)/direct.create.sql
-	grep -E "^A[0-9]+" direct.tmp \
+	grep -h -E "^A[0-9]+" direct.tmp \
 	| perl -ne 'my ($$aseqno, $$offset1, $$superclass) = split(/\t/); print join("\t", $$aseqno, "direct", $$offset1, "", "") . "\n";'\
 	| $(DBAT) -r direct
 	# $(DBAT) "INSERT INTO direct values('A006942', 0, 'direct', '', '');"
